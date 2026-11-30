@@ -1,0 +1,29 @@
+@page "/statehaschanged"
+@rendermode InteractiveServer
+@using HelloBlazorServer.Components.Shared
+
+<h1>StateHasChanged()の検証</h1>
+
+<button @onclick="DoNothing">① 何も変更しない（クリックするだけ）</button>@_doNothingCounter<br />
+<button @onclick="ChangeModel">② モデルの Value を +1</button>@_changeModelCounter
+
+<ProbeCard Model="_model" />
+<PrimitiveProbeCard Title="@_model.Title" Value="@_model.Value" />
+
+@code {
+    private readonly ProbeCardModel _model = new() { Title = "Sample", Value = 0 };
+    private int _doNothingCounter = 0;
+    private int _changeModelCounter = 0;
+
+    // モデルの値は触らないけど、イベント後に親のStateHasChanged()が自動で呼ばれる
+    private void DoNothing()
+    {
+        _doNothingCounter += 1;
+    }
+
+    private void ChangeModel()
+    {
+        _changeModelCounter += 1;
+        _model.Value++;
+    }
+}
