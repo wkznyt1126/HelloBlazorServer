@@ -1,8 +1,8 @@
-@page "/statehaschanged"
+@page "/child-rerender"
 @rendermode InteractiveServer
 @using HelloBlazorServer.Components.Shared
 
-<h1>StateHasChanged()の検証</h1>
+<h1>ChildRerenderTest</h1>
 
 <button @onclick="DoNothing">① 何も変更しない（クリックするだけ）</button> クリック回数：@_doNothingCounter<br />
 <button @onclick="ChangeModel">② モデルの Value を +1</button> クリック回数：@_changeModelCounter
