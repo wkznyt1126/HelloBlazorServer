@@ -8,5 +8,5 @@ public partial class ProbeCard : ComponentBase
     public ProbeCardModel Model { get; set; } = default!;
 
     private int _renderCount;
-    private int CountRender() => ++_renderCount;
+    private int CountRender() => _renderCount++;
 }

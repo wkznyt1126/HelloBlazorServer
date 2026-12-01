@@ -4,8 +4,8 @@
 
 <h1>StateHasChanged()の検証</h1>
 
-<button @onclick="DoNothing">① 何も変更しない（クリックするだけ）</button>@_doNothingCounter<br />
-<button @onclick="ChangeModel">② モデルの Value を +1</button>@_changeModelCounter
+<button @onclick="DoNothing">① 何も変更しない（クリックするだけ）</button> クリック回数：@_doNothingCounter<br />
+<button @onclick="ChangeModel">② モデルの Value を +1</button> クリック回数：@_changeModelCounter
 
 <ProbeCard Model="_model" />
 <PrimitiveProbeCard Title="@_model.Title" Value="@_model.Value" />
