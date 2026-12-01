@@ -18,12 +18,12 @@
     // モデルの値は触らないけど、イベント後に親のStateHasChanged()が自動で呼ばれる
     private void DoNothing()
     {
-        _doNothingCounter += 1;
+        _doNothingCounter++;
     }
 
     private void ChangeModel()
     {
-        _changeModelCounter += 1;
+        _changeModelCounter++;
         _model.Value++;
     }
 }

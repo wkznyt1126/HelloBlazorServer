@@ -8,8 +8,5 @@ public partial class PrimitiveProbeCard : ComponentBase
     [Parameter] public int Value { get; set; }
 
     private int _renderCount;
-    private int CountRender() => ++_renderCount;
-
-    protected override void OnAfterRender(bool firstRender)
-        => Console.WriteLine($"[PrimitiveProbeCard] Rendered #{_renderCount}");
+    private int CountRender() => _renderCount++;
 }
