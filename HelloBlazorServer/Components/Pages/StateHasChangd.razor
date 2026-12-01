@@ -11,11 +11,15 @@
 <PrimitiveProbeCard Title="@_model.Title" Value="@_model.Value" />
 
 @code {
-    private readonly ProbeCardModel _model = new() { Title = "Sample", Value = 0 };
+    private readonly ProbeCardModel _model = new()
+    {
+        Title = "Sample",
+        Value = 0
+    };
+    
     private int _doNothingCounter = 0;
     private int _changeModelCounter = 0;
 
-    // モデルの値は触らないけど、イベント後に親のStateHasChanged()が自動で呼ばれる
     private void DoNothing()
     {
         _doNothingCounter++;
