@@ -1,0 +1,19 @@
+@page "/ai-chat"
+@rendermode InteractiveServer
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using HelloBlazorServer.Services
+
+<PageTitle>AI Chat</PageTitle>
+
+<ChatPage Agent="_agent" Placeholder="メッセージを入力">
+    <WelcomeContent>
+        <p>何か話しかけてみてください。</p>
+    </WelcomeContent>
+</ChatPage>
+
+@code {
+    private readonly UIAgent _agent = new(new EchoChatClient());
+
+    public void Dispose() => _agent.Dispose();
+}
