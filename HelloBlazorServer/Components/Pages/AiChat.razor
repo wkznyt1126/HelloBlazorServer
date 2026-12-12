@@ -2,10 +2,11 @@
 @rendermode InteractiveServer
 @implements IDisposable
 @using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
 @using HelloBlazorServer.Services
+@using OllamaSharp
 
 <PageTitle>AI Chat</PageTitle>
-
 <ChatPage Agent="_agent" Placeholder="メッセージを入力">
     <WelcomeContent>
         <p>何か話しかけてみてください。</p>
@@ -13,7 +14,10 @@
 </ChatPage>
 
 @code {
-    private readonly UIAgent _agent = new(new EchoChatClient());
+    private readonly UIAgent _agent = new(
+        new SyncContextChatClient(
+            new OllamaApiClient(new Uri("http://host.docker.internal:11434"), "llama3.2")),
+        new ChatOptions()); // 空でもChatOptionsを渡さないと、テキストを送信できなかった
 
     public void Dispose() => _agent.Dispose();
 }
